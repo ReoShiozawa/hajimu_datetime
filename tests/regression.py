@@ -9,7 +9,7 @@ runtime = pathlib.Path(sys.argv[1]).resolve()
 
 
 def run(path, expected):
-    result = subprocess.run([runtime, path], cwd=root, timeout=30,
+    result = subprocess.run([runtime.as_posix(), path.as_posix()], cwd=root, timeout=30,
                             capture_output=True, encoding="utf-8")
     actual = result.stdout.splitlines()
     if result.returncode or actual != expected:
@@ -26,7 +26,7 @@ run(root / "examples/quickstart.jp", [
 
 with tempfile.TemporaryDirectory(dir=root) as tmp:
     path = pathlib.Path(tmp) / "regression.jp"
-    path.write_text('''取り込む "hajimu_datetime" として P
+    path.write_text('''取り込む "./hajimu_datetime.hjp" として P
 var ny="America/New_York"
 var fmt="yyyy-MM-dd HH:mm"
 var fold="2024-11-03 01:30"
@@ -111,7 +111,7 @@ print(is_null(P["add"](P["parse"]("2024-11-02 01:30",fmt,ny),1,"day",ny)))
         "0001-01-01T00:00:00.000Z",
         "真", "真", "真", "真", "真", "真",
     ])
-    path.write_text('''取り込む "hajimu_datetime" として P
+    path.write_text('''取り込む "./hajimu_datetime.hjp" として P
 var ny="America/New_York"
 var spring=P["日範囲"](P["parse_iso"]("2024-03-10T12:00:00Z"),ny)
 var fall=P["day_bounds"](P["parse_iso"]("2024-11-03T12:00:00Z"),ny)

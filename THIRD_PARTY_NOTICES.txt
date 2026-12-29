@@ -1,4 +1,4 @@
-hajimu_datetime 0.1.0
+hajimu_datetime 0.1.1
 
 ICU4C (tested with 78.3), dynamically linked, not bundled.
 https://icu.unicode.org/

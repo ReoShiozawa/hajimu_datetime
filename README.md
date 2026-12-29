@@ -2,7 +2,7 @@
 
 ## 公式パッケージの導入
 
-v0.1.0 は macOS arm64 向けです。はじむ v1.6.0 で検証しています。
+v0.1.1 の対象は macOS arm64、Linux x64（Ubuntu 24.04）、Windows x64（MSYS2 UCRT64）です。はじむ v1.6.0 を使用します。
 新しいプロジェクトでは最初に `nihongo pkg init` を実行します。
 
 ```sh
@@ -22,7 +22,12 @@ Unix時刻（整数ミリ秒）を共通値にして、同じ瞬間を異なる�
 表示(P["iso"](P["加算"](t, 1, "日", "America/New_York"), "America/New_York"))
 ```
 
-macOS / はじむ v1.6.0 / C++17 / ICU4C（確認版 78.3）。Homebrew の既存 ICU を自動検出します。別の配置なら `make ICU_PREFIX=/path/to/icu`。実行時にも同じメジャー版の ICU 動的ライブラリが必要です。Python 3 は回帰テスト専用です。
+## ビルド依存
+
+- macOS: Homebrew の ICU4C。別の配置なら `make ICU_PREFIX=/path/to/icu`。
+- Ubuntu 24.04: `g++ make libicu-dev`。実行時は `libicu74`。
+- MSYS2 UCRT64: `make mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-icu`。配布時は対応する ICU DLL（icuin、icuuc、icudt）と依存DLLを実行環境の検索パスに置きます。ICUは動的リンクで、ビルド時と同じメジャー版が必要です。
+- Python 3 はテスト専用。Windows は `mingw-w64-ucrt-x86_64-python` を使用し、例：`make test HAJIMU=C:/path/hajimu.exe PYTHON=/ucrt64/bin/python3.exe`。
 
 ```sh
 make
