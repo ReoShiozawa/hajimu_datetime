@@ -1,0 +1,7 @@
+取り込む "hajimu_datetime" として P
+変数 ny = "America/New_York"
+変数 startTime = P["解析"]("2024-03-09 12:00", "yyyy-MM-dd HH:mm", ny)
+表示(P["ISO表記"](startTime, "Asia/Tokyo"))
+表示(P["iso"](P["加算"](startTime, 1, "日", ny), ny))
+表示(P["iso"](P["add"](startTime, 24, "hour", ny), ny))
+表示(P["書式"](startTime, "yyyy年M月d日(E) HH:mm", ny))
