@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "name": "hajimu_datetime",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "日時演算、書式とタイムゾーン",
   "author": "Reo Shiozawa",
   "license": "MIT",
