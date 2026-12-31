@@ -4,6 +4,7 @@
 #include <unicode/basictz.h>
 #include <regex>
 #include <set>
+#include <chrono>
 
 using U=icu::UnicodeString;
 using Cal=icu::GregorianCalendar;
@@ -146,6 +147,15 @@ static Value localCandidates(int,Args a){
     return out;
 }
 static Value nowMs(int,Args){return hajimu_number(floor(Cal::getNow()));}
+// 経過時間専用の起点。UTC時刻やOSの日時変更とは独立。単調時計の値を日時として保存しない。
+static Value steadyMs(int,Args){
+    using Clock=chrono::steady_clock;
+    static_assert(Clock::is_steady,"steady clock required");
+    static const auto start=Clock::now();
+    double elapsed=chrono::duration<double,milli>(Clock::now()-start).count();
+    check(isfinite(elapsed)&&elapsed>=0,"単調時計の取得失敗");
+    return hajimu_number(elapsed);
+}
 static Value parseDate(int n,Args a){
     return hajimu_number(local(str(a[0]),str(a[1]),str(a[2]),n==4?str(a[3]):"reject"));
 }
@@ -518,6 +528,7 @@ PLUGIN("hajimu_datetime",
     API("日別集計","daily_counts",dailyCounts,3),
     API("営業中","is_business_time",isBusinessTime,4),
     API("現在","now",nowMs,0),
+    API("単調時間","monotonic_ms",steadyMs,0),
     API("解析","parse",parseDate,3),
     API("重複解析","parse_fold",parseDate,4),
     API("現地時刻候補","local_candidates",localCandidates,3),
